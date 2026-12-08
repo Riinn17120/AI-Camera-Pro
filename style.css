@@ -240,3 +240,56 @@ body[data-theme="light"] .look-btn{background:#e8edf4;color:#18202b;border-color
   .hb-readouts { top:22%; gap:12px; }
   .hb-bottom-meta { bottom:45px; }
 }
+/* =====================================================
+   HASSELBLAD X2D II INSPIRED CAMERA SHELL
+   Full redesign for Photo, Portrait, Night and Pro modes.
+   Existing camera/AI/gallery/studio logic is preserved.
+===================================================== */
+#t-cam.on{display:block;overflow:auto;background:#08090b;padding:12px 14px 18px}
+.hb-camera-layout{width:min(100%,1180px);margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,34%);gap:14px;align-items:stretch}
+.hb-camera-left{min-width:0;display:flex;flex-direction:column;gap:10px}
+.hb-camera-left .vf{width:100%;max-width:none;min-height:clamp(340px,57vh,680px);margin:0;border:7px solid #55565a;border-radius:24px;background:#050505;box-shadow:0 0 0 2px #858589,0 18px 45px #000b;}
+.hb-camera-left .ctrl{width:100%;max-width:none;margin:0;padding:12px 16px 14px;border:1px solid #35363a;border-radius:14px;background:linear-gradient(145deg,#292a2d,#111214 65%);box-shadow:inset 0 1px #ffffff20,0 10px 30px #0008}
+.hb-camera-left .pro{width:100%;max-width:none;margin:0;border:1px solid #48494c;border-radius:14px;background:linear-gradient(145deg,#252629,#101113);padding:12px 14px}
+.hb-camera-left .pro.on{display:block}
+.hb-camera-left .pro:not(.on){display:none}
+.hb-camera-left .modes{gap:clamp(12px,3vw,28px);margin:0 0 10px;color:#c4c4c5}
+.hb-camera-left .modes b{font-size:13px;letter-spacing:.04em;padding:5px 2px}
+.hb-camera-left .modes b.on{color:#f39a39;border-color:#f39a39}
+.hb-camera-left .look-btn{background:#191a1c;border:1px solid #55565a;color:#e7e2da;border-radius:22px;padding:7px 16px;letter-spacing:.04em}
+.hb-camera-left .look-btn b{color:#f29a3d}
+.hb-camera-left .shutrow{max-width:430px;margin:8px auto 0;width:100%}
+.hb-camera-left .shut{width:72px;height:72px;border:3px solid #6e421f;background:linear-gradient(145deg,#ffd65a,#f28a12 65%,#9d4a0b);box-shadow:0 0 0 5px #0008,0 5px 18px #000b}
+.hb-camera-left .shut i{background:linear-gradient(145deg,#ffc94b,#ef8610);border:2px solid #ffce65}
+.hb-camera-left .flip{background:#242629;border:1px solid #666;border-radius:50%;color:#eee}
+.hb-camera-left .thumb{border-radius:10px;border:2px solid #777}
+.hb-camera-left .vf .top{top:12px;left:14px;right:14px;z-index:8}
+.hb-camera-left .vf .pill{background:#101114bb;border:1px solid #ffffff40;color:#fff;backdrop-filter:blur(8px)}
+.hb-camera-left .vf .lens{z-index:8;bottom:12px}
+.hb-side-panel{position:relative;min-height:100%;overflow:hidden;border:1px solid #55565a;border-radius:25px;padding:20px 18px;color:#eee;background-color:#171719;background-image:radial-gradient(ellipse at 50% 35%,#454548 0,#262629 35%,#101012 78%),repeating-linear-gradient(35deg,#ffffff08 0 1px,transparent 1px 3px);box-shadow:inset 0 1px 2px #ffffff35,inset 0 -18px 35px #0009,0 18px 40px #0008;display:flex;flex-direction:column;gap:22px}
+.hb-side-panel:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.2;background-image:repeating-radial-gradient(ellipse at 20% 20%,transparent 0 2px,#aaa 2.5px,#111 3px,transparent 4px);background-size:7px 7px;mix-blend-mode:soft-light}
+.hb-side-panel>*{position:relative;z-index:1}
+.hb-side-top{display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:1px solid #ffffff24}
+.hb-x2d{font:italic 700 23px Georgia,serif;letter-spacing:.08em;color:#d4d0c9;text-shadow:0 2px 4px #000}
+.hb-side-status{font:10px ui-monospace,monospace;color:#b4c6a0;letter-spacing:.1em}
+.hb-lut-control{width:100%;height:48px;border:1px solid #777;border-radius:30px;background:linear-gradient(#45464a,#17181b);color:#eee;display:flex;align-items:center;justify-content:space-between;padding:0 15px;box-shadow:inset 0 1px #ffffff35,0 5px 12px #0008}
+.hb-lut-control span{font:italic 17px Georgia,serif;color:#f29a3d;letter-spacing:.08em}.hb-lut-control i{height:20px;flex:1;margin:0 12px;border-radius:12px;background:repeating-linear-gradient(90deg,#aaa 0 3px,transparent 3px 9px);opacity:.65}.hb-lut-control b{font-size:10px;letter-spacing:.08em;white-space:nowrap}
+.hb-side-section{border-top:1px solid #ffffff1c;padding-top:15px}.hb-side-section>small{display:block;color:#b6b2ac;font-size:9px;letter-spacing:.2em;margin-bottom:12px}
+.hb-lenses{display:flex;justify-content:space-around;gap:8px}.hb-lenses button{width:62px;height:62px;border-radius:50%;border:1px solid #8b6748;background:linear-gradient(145deg,#48494c,#17181a);color:#eee;font:18px Georgia,serif;box-shadow:inset 0 2px 4px #ffffff22,0 4px 8px #0008}.hb-lenses button small{display:block;font-size:10px}.hb-lenses button.on{border:2px solid #ed9136;color:#f4a04b;background:linear-gradient(145deg,#4a3829,#191715)}
+.hb-dial{width:94px;height:94px;margin:0 auto;border-radius:50%;display:grid;place-items:center;border:7px double #777;background:radial-gradient(circle at 35% 25%,#555,#191a1c 70%);box-shadow:0 5px 12px #0009,inset 0 2px 8px #000}.hb-dial span{font:11px ui-monospace,monospace;color:#f2a04a;letter-spacing:.08em}
+.hb-side-actions{display:flex;align-items:center;justify-content:center;gap:24px;margin-top:auto}.hb-record{width:64px;height:64px;border-radius:50%;border:5px solid #4c4d50;background:radial-gradient(circle,#f64b42 0 22%,#8b1616 24% 43%,#222 45%);box-shadow:0 0 0 3px #111,0 5px 12px #0009}.hb-record:active{transform:scale(.94)}.hb-shutter-mark{width:92px;height:92px;border-radius:50%;border:3px solid #a56a24;background:linear-gradient(145deg,#ffe36a,#f3a316 55%,#9a4c0c);color:#39200b;font:bold italic 48px Georgia,serif;box-shadow:0 0 0 5px #111,0 8px 18px #000b;text-shadow:0 1px 1px #fff8}.hb-side-footer{display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:14px;border-top:1px solid #ffffff22;color:#b7b2aa}.hb-side-footer b{font:italic 700 15px Georgia,serif;letter-spacing:.22em}.hb-side-footer span{font-size:7px;letter-spacing:.18em;color:#8b8986}
+/* Finder overlay is active in BOTH standard and Pro capture modes. */
+.vf .hb-camera-ui{display:block;position:absolute;inset:0;z-index:4;pointer-events:none;overflow:hidden;color:#f5f2eb;background:linear-gradient(180deg,#0005,transparent 20%,transparent 76%,#0005);font-family:Georgia,serif}
+.hb-brand{position:absolute;left:50%;bottom:8px;top:auto;transform:translateX(-50%);padding:2px 12px;background:#080808b8;color:#fff;font:italic 700 clamp(12px,2vw,20px) Georgia,serif;letter-spacing:.28em;text-shadow:0 2px 5px #000}
+.hb-shot-label{position:absolute;top:18px;left:24px;font:italic 12px Georgia,serif;color:#fff;text-shadow:0 1px 5px #000;opacity:.9}
+.hb-grid{position:absolute;inset:0;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);opacity:.75}
+.hb-grid i{border-right:1px solid #ffffff25;border-bottom:1px solid #ffffff25}.hb-grid i:nth-child(3n){border-right:0}.hb-grid i:nth-last-child(-n+3){border-bottom:0}
+.hb-center-focus{position:absolute;left:50%;top:50%;width:74px;height:74px;transform:translate(-50%,-50%);display:grid;place-items:center;color:#fff;text-shadow:0 1px 5px #000}.hb-center-focus i{position:absolute;inset:5px;border:1.5px solid transparent;border-radius:2px;background:linear-gradient(#0000,#0000) padding-box,conic-gradient(#fff 0 18%,transparent 18% 32%,#fff 32% 48%,transparent 48% 64%,#fff 64% 82%,transparent 82%) border-box}.hb-center-focus b{font-size:20px;font-weight:400}
+.hb-readouts{position:absolute;top:18px;right:22px;left:auto;display:flex;gap:16px;align-items:center;font:11px Arial,sans-serif;text-shadow:0 1px 5px #000}.hb-readouts span{display:block}.hb-readouts b{display:inline;font-size:13px;font-weight:600}.hb-readouts .hb-af{border:1px solid #fff;border-radius:4px;padding:3px 7px}
+.hb-exposure{position:absolute;left:18px;top:22%;bottom:22%;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;font:9px Arial,sans-serif;color:#fff;text-shadow:0 1px 4px #000;opacity:.92}.hb-exposure:before{content:"";position:absolute;left:29px;top:0;bottom:0;width:2px;background:repeating-linear-gradient(to bottom,#fff 0 2px,transparent 2px 7px)}.hb-exposure span{padding-left:42px}.hb-exposure b{position:absolute;left:22px;top:50%;transform:translateY(-50%);white-space:nowrap;font-size:12px}.hb-exposure em{font-style:normal;color:#f7a04b}
+.hb-bottom-meta{position:absolute;bottom:43px;left:34px;right:34px;display:flex;justify-content:space-between;align-items:center;padding:7px 10px;background:linear-gradient(90deg,#0008,transparent,#0008);font:clamp(10px,1.5vw,15px) Georgia,serif;text-shadow:0 1px 5px #000}.hb-bottom-meta .hb-m{font-size:18px;font-weight:bold}.hb-bottom-meta .hb-raw{border:1px solid #fff8;border-radius:3px;padding:2px 5px;font:9px Arial,sans-serif}
+.hb-corner{position:absolute;width:42px;height:42px;border-color:#fff;border-style:solid;opacity:.8;filter:drop-shadow(0 1px 3px #000)}.hb-tl{top:12px;left:12px;border-width:3px 0 0 3px;border-radius:12px 0 0}.hb-tr{top:12px;right:12px;border-width:3px 3px 0 0;border-radius:0 12px 0 0}.hb-bl{bottom:12px;left:12px;border-width:0 0 3px 3px;border-radius:0 0 0 12px}.hb-br{bottom:12px;right:12px;border-width:0 3px 3px 0;border-radius:0 0 12px}
+#t-cam[data-mode="pro"] .hb-shot-label{content:"";color:#f3a04b}#t-cam[data-mode="pro"] .hb-brand{letter-spacing:.34em}#t-cam[data-mode="pro"] .hb-exposure{opacity:1}
+#t-cam[data-mode="photo"] .hb-readouts{opacity:.78}#t-cam[data-mode="portrait"] .hb-center-focus{width:100px;height:100px}#t-cam[data-mode="night"] .hb-grid{opacity:.35}
+@media(max-width:760px){#t-cam.on{padding:7px}.hb-camera-layout{grid-template-columns:1fr;gap:9px}.hb-camera-left .vf{min-height:clamp(350px,53vh,600px);border-width:5px;border-radius:19px}.hb-side-panel{min-height:210px;padding:13px 14px;display:grid;grid-template-columns:1fr 1fr;gap:12px;border-radius:18px}.hb-side-top{grid-column:1/-1;padding-bottom:8px}.hb-lut-control{grid-column:1/-1;height:40px}.hb-side-section{padding-top:8px}.hb-lenses button{width:48px;height:48px;font-size:15px}.hb-dial{width:62px;height:62px;border-width:5px}.hb-side-actions{gap:12px;margin:0}.hb-record{width:43px;height:43px}.hb-shutter-mark{width:58px;height:58px;font-size:31px}.hb-side-footer{display:none}.hb-readouts{right:14px;top:56px;gap:8px;font-size:9px}.hb-readouts b{font-size:11px}.hb-shot-label{top:60px;left:14px;font-size:10px}.hb-exposure{left:8px;top:28%;bottom:28%;font-size:8px}.hb-bottom-meta{left:22px;right:22px;bottom:36px;padding:5px}.hb-brand{bottom:5px;font-size:11px}.hb-corner{width:28px;height:28px}.hb-camera-left .pro-values{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(orientation:landscape) and (max-height:620px){#t-cam.on{padding:6px}.hb-camera-layout{grid-template-columns:minmax(0,1fr) 210px;gap:8px}.hb-camera-left{display:grid;grid-template-columns:minmax(0,1fr) 190px;grid-template-rows:minmax(0,1fr) auto;gap:7px}.hb-camera-left .vf{grid-row:1/3;min-height:0;height:calc(100vh - 28px)}.hb-camera-left .ctrl{padding:8px}.hb-camera-left .pro{max-height:38vh;overflow:auto}.hb-side-panel{padding:12px;gap:10px}.hb-lenses button{width:45px;height:45px}.hb-shutter-mark{width:62px;height:62px}.hb-record{width:42px;height:42px}.hb-side-footer{display:none}}
