@@ -170,6 +170,8 @@ body[data-theme="light"] .look-btn{background:#e8edf4;color:#18202b;border-color
   font-family:Arial,Helvetica,sans-serif;
   background:linear-gradient(180deg,rgba(0,0,0,.18),transparent 18%,transparent 78%,rgba(0,0,0,.24));
 }
+#t-cam:has(.modes [data-m="pro"].on) .vf .hb-camera-ui { display:block; }
+/* Fallback: also show when the Pro control panel itself is active. */
 #t-cam:has(#pro.on) .vf .hb-camera-ui { display:block; }
 .hb-brand {
   position:absolute; top:48px; left:50%; transform:translateX(-50%);
