@@ -180,7 +180,7 @@ $('vf').addEventListener('pointerdown',focusAt,{passive:true});
 $('flip').onclick=()=>{facing=facing==='environment'?'user':'environment';startCam()};
 $('bFlash').onclick=async()=>{const b=$('bFlash'),on=b.dataset.on!=='1';try{await track.applyConstraints({advanced:[{torch:on}]});b.dataset.on=on?1:0;b.classList.toggle('on',on);b.classList.remove('na')}catch(_){b.classList.add('na');note('Thiết bị không hỗ trợ đèn flash')}};
 $('bAI').onclick=e=>{aiOn=!aiOn;F.on=false;sg.p=null;sg.q=null;sg.hold=0;sg.until=0;subj=null;$('bAI').classList.toggle('on',aiOn);ui('AI đang tìm chủ thể…',false);sceneReset()};
-$('modes').onclick=e=>{const m=e.target.dataset.m;if(!m)return;mode=m;document.querySelectorAll('#modes b').forEach(b=>b.classList.toggle('on',b===e.target));$('pro').classList.toggle('on',m==='pro');
+$('modes').onclick=e=>{const m=e.target.dataset.m;if(!m)return;mode=m;$('t-cam').dataset.mode=m;document.querySelectorAll('#modes b').forEach(b=>b.classList.toggle('on',b===e.target));$('pro').classList.toggle('on',m==='pro');
  const pre={photo:[0,100,5500,0],portrait:[.2,100,5800,8],night:[0,100,5200,0],pro:[P.ev,P.iso,P.wb,P.ct]}[m];[P.ev,P.iso,P.wb,P.ct]=pre;syncPro();applyView();
  if(camCaps.iso)applyRealCameraControl('iso',P.iso);
  if(camCaps.colorTemperature)applyRealCameraControl('colorTemperature',P.wb);
