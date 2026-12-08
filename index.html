@@ -7,58 +7,54 @@
 
 <!-- ===== CAMERA ===== -->
 <section class="tab on" id="t-cam">
-<div class="vf" id="vf">
- <canvas class="demo" id="demo" width="480" height="640"></canvas>
- <video id="vid" playsinline muted style="display:none"></video>
- <canvas id="ov"></canvas><div class="focus-ring" id="focusRing" aria-hidden="true"></div>
- <div class="top"><button class="pill ico" id="bFlash" aria-label="Đèn flash" title="Đèn flash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></button><button class="pill" id="bAspect" aria-label="Khung hình">4:3</button><button class="pill ico" id="bAI" aria-label="AI" title="AI"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3l1.8 5.2L18 10l-5.2 1.8L11 17l-1.8-5.2L4 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></button><button class="pill ico" id="bSettings" aria-label="Cài đặt" title="Cài đặt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></button></div>
- <div class="sug" id="sug" style="display:none"></div><div class="sugbtn" id="sugBtn" style="display:none"></div>
- <div class="scene" id="scene"><span id="sceneTxt">Đang nhận diện cảnh…</span><button id="sceneGo" style="display:none"></button><button id="sceneAsk" title="Nhận diện chi tiết bằng Gemini (gửi 1 khung hình)">Hỏi AI</button><button id="sceneNo" style="display:none">✕</button></div>
- <div class="lens" id="lens"><div class="lens-opts" id="lensOpts"></div><button class="lens-main" id="lensMain" aria-label="Zoom">1×</button></div>
-  <!-- Hasselblad-style Pro viewfinder overlay -->
-  <div class="hb-camera-ui" aria-hidden="true">
-    <div class="hb-brand">HASSELBLAD</div>
+<div class="hb-camera-layout">
+ <div class="hb-camera-left">
+  <div class="vf" id="vf">
+   <canvas class="demo" id="demo" width="480" height="640"></canvas>
+   <video id="vid" playsinline muted style="display:none"></video>
+   <canvas id="ov"></canvas><div class="focus-ring" id="focusRing" aria-hidden="true"></div>
+   <div class="top">
+    <button class="pill ico" id="bFlash" aria-label="Đèn flash" title="Đèn flash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></button>
+    <button class="pill" id="bAspect" aria-label="Khung hình">4:3</button>
+    <button class="pill ico" id="bAI" aria-label="AI" title="AI"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3l1.8 5.2L18 10l-5.2 1.8L11 17l-1.8-5.2L4 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></button>
+    <button class="pill ico" id="bSettings" aria-label="Cài đặt" title="Cài đặt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></button>
+   </div>
+   <div class="sug" id="sug" style="display:none"></div><div class="sugbtn" id="sugBtn" style="display:none"></div>
+   <div class="scene" id="scene"><span id="sceneTxt">Đang nhận diện cảnh…</span><button id="sceneGo" style="display:none"></button><button id="sceneAsk" title="Nhận diện chi tiết bằng Gemini (gửi 1 khung hình)">Hỏi AI</button><button id="sceneNo" style="display:none">✕</button></div>
+   <div class="lens" id="lens"><div class="lens-opts" id="lensOpts"></div><button class="lens-main" id="lensMain" aria-label="Zoom">1×</button></div>
+   <div class="hb-camera-ui" aria-hidden="true">
+    <div class="hb-corner hb-tl"></div><div class="hb-corner hb-tr"></div><div class="hb-corner hb-bl"></div><div class="hb-corner hb-br"></div>
+    <div class="hb-brand">HASSELBLAD</div><div class="hb-shot-label">SHOT WITH AI CAMERA PRO</div>
     <div class="hb-grid"><i></i><i></i><i></i><i></i></div>
-    <div class="hb-readouts">
-      <span class="hb-af">AF</span>
-      <span>ISO <b id="hbISO">100</b></span>
-      <span>WB <b id="hbWB">5500K</b></span>
-      <span>EV <b id="hbEV">±0.0</b></span>
-    </div>
+    <div class="hb-exposure"><span>+3</span><span>+2</span><span>+1</span><span>0</span><span>−1</span><span>−2</span><span>−3</span><b>◀ <em id="hbEV">0.0</em></b></div>
+    <div class="hb-readouts"><span class="hb-af">AF</span><span>ISO <b id="hbISO">100</b></span><span>WB <b id="hbWB">5500K</b></span></div>
     <div class="hb-center-focus"><i></i><b>+</b></div>
-    <div class="hb-bottom-meta">
-      <span class="hb-m">M</span>
-      <span id="hbShutter">AUTO</span>
-      <span>F —</span>
-      <span id="hbISOBottom">ISO 100</span>
-      <span class="hb-raw">JPEG</span>
-    </div>
+    <div class="hb-bottom-meta"><span class="hb-m" id="hbMode">AUTO</span><span id="hbShutter">AUTO</span><span>F —</span><span id="hbISOBottom">ISO 100</span><span class="hb-raw">JPEG</span></div>
+   </div>
   </div>
-</div>
-<div class="pro" id="pro">
- <div class="pro-head"><span>ĐIỀU KHIỂN THỦ CÔNG</span><span id="proSupport" class="note">Thông số thiết bị</span></div>
- <div class="pro-values">
-  <button class="pro-param on" data-pro="ev"><small>EV</small><b id="pvEV">0.0</b></button>
-  <button class="pro-param" data-pro="iso"><small>ISO</small><b id="pvISO">100</b></button>
-  <button class="pro-param" data-pro="shutter"><small>S / SHUTTER</small><b id="pvShutter">Auto</b></button>
-  <button class="pro-param" data-pro="wb"><small>WB</small><b id="pvWB">5500K</b></button>
-  <button class="pro-param" data-pro="focus"><small>FOCUS</small><b id="pvFocus">AF</b></button>
-  <button class="pro-param" data-pro="ct"><small>CONTRAST</small><b id="pvCT">0</b></button>
+  <div class="pro" id="pro">
+   <div class="pro-head"><span>ĐIỀU KHIỂN THỦ CÔNG</span><span id="proSupport" class="note">Thông số thiết bị</span></div>
+   <div class="pro-values">
+    <button class="pro-param on" data-pro="ev"><small>EV</small><b id="pvEV">0.0</b></button><button class="pro-param" data-pro="iso"><small>ISO</small><b id="pvISO">100</b></button><button class="pro-param" data-pro="shutter"><small>S / SHUTTER</small><b id="pvShutter">Auto</b></button><button class="pro-param" data-pro="wb"><small>WB</small><b id="pvWB">5500K</b></button><button class="pro-param" data-pro="focus"><small>FOCUS</small><b id="pvFocus">AF</b></button><button class="pro-param" data-pro="ct"><small>CONTRAST</small><b id="pvCT">0</b></button>
+   </div>
+   <div class="pro-adjust" id="proAdjust"><div class="pro-adjust-title"><b id="proLabel">Bù phơi sáng (EV)</b><output id="proValue">0.0</output></div><div class="sl"><input type="range" id="pEV" min="-3" max="3" step=".1" value="0"><output id="oEV">0.0</output></div><div class="sl" hidden><input type="range" id="pISO" min="100" max="3200" step="100" value="100"><output id="oISO">100</output></div><div class="sl" hidden><input type="range" id="pWB" min="2500" max="8000" step="100" value="5500"><output id="oWB">5500</output></div><div class="sl" hidden><input type="range" id="pCT" min="-50" max="50" value="0"><output id="oCT">0</output></div><div class="pro-hint" id="proHint">Chạm thông số phía trên để chọn thông số cần điều chỉnh.</div></div>
+   <canvas id="hist" width="300" height="42"></canvas>
+  </div>
+  <div class="ctrl">
+   <div class="modes" id="modes"><b data-m="photo" class="on">Ảnh</b><b data-m="portrait">Chân dung</b><b data-m="night">Đêm</b><b data-m="pro">Pro</b></div>
+   <button class="look-btn" id="bLook">LUT / Phong cách: <b id="lookName">Tự nhiên</b></button>
+   <div class="shutrow"><div class="thumb" id="thumb"></div><button class="shut" id="shut" aria-label="Chụp ảnh"></button><button class="flip" id="flip" aria-label="Đổi camera"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="22" height="22"><path d="M20 11a8 8 0 0 0-14.9-3M4 4v4h4M4 13a8 8 0 0 0 14.9 3M20 20v-4h-4"/></svg></button></div>
+   <div class="note" id="camNote" style="text-align:center;margin-top:6px"></div>
+  </div>
  </div>
- <div class="pro-adjust" id="proAdjust"><div class="pro-adjust-title"><b id="proLabel">Bù phơi sáng (EV)</b><output id="proValue">0.0</output></div>
-  <div class="sl"><input type="range" id="pEV" min="-3" max="3" step=".1" value="0"><output id="oEV">0.0</output></div>
-  <div class="sl" hidden><input type="range" id="pISO" min="100" max="3200" step="100" value="100"><output id="oISO">100</output></div>
-  <div class="sl" hidden><input type="range" id="pWB" min="2500" max="8000" step="100" value="5500"><output id="oWB">5500</output></div>
-  <div class="sl" hidden><input type="range" id="pCT" min="-50" max="50" value="0"><output id="oCT">0</output></div>
-  <div class="pro-hint" id="proHint">Chạm thông số phía trên để chọn thông số cần điều chỉnh.</div>
- </div>
- <canvas id="hist" width="300" height="42"></canvas>
-</div>
-<div class="ctrl">
- <div class="modes" id="modes"><b data-m="photo" class="on">Ảnh</b><b data-m="portrait">Chân dung</b><b data-m="night">Đêm</b><b data-m="pro">Pro</b></div>
- <button class="look-btn" id="bLook">Phong cách: <b id="lookName">Tự nhiên</b></button>
- <div class="shutrow"><div class="thumb" id="thumb"></div><button class="shut" id="shut"></button><button class="flip" id="flip" aria-label="Đổi camera"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="22" height="22"><path d="M20 11a8 8 0 0 0-14.9-3M4 4v4h4M4 13a8 8 0 0 0 14.9 3M20 20v-4h-4"/></svg></button></div>
- <div class="note" id="camNote" style="text-align:center;margin-top:6px"></div>
+ <aside class="hb-side-panel">
+  <div class="hb-side-top"><span class="hb-x2d">X2D II</span><span class="hb-side-status">● READY</span></div>
+  <button class="hb-lut-control" id="hbLutBtn"><span>LUT</span><i></i><b id="hbLutName">NATURAL</b></button>
+  <div class="hb-side-section"><small>FOCAL LENGTH</small><div class="hb-lenses"><button class="on" data-hblens="1">24<small>mm</small></button><button data-hblens="1.5">35<small>mm</small></button><button data-hblens="2">50<small>mm</small></button></div></div>
+  <div class="hb-side-section"><small>CAPTURE MODE</small><div class="hb-dial"><span id="hbDialMode">AUTO</span></div></div>
+  <div class="hb-side-actions"><button class="hb-record" id="hbRecord" aria-label="Chụp ảnh"><i></i></button><button class="hb-shutter-mark" id="hbShutterBtn">H</button></div>
+  <div class="hb-side-footer"><b>HASSELBLAD</b><span>HANDMADE IN SWEDEN · INSPIRED UI</span></div>
+ </aside>
 </div>
 </section>
 
@@ -168,6 +164,19 @@
 <!-- Thứ tự quan trọng: ai-engine.js (khai báo) trước, app.js (khởi động) sau -->
 <script src="ai-engine.js"></script>
 <script src="app.js"></script>
+<script>
+(() => {
+ const modeNames={photo:'AUTO',portrait:'PORTRAIT',night:'NIGHT',pro:'MANUAL'};
+ const syncMode=()=>{const active=document.querySelector('#modes b.on');if(!active)return;const m=active.dataset.m;document.getElementById('t-cam').dataset.mode=m;document.getElementById('hbMode').textContent=modeNames[m]||m.toUpperCase();document.getElementById('hbDialMode').textContent=modeNames[m]||m.toUpperCase();};
+ syncMode();document.getElementById('modes').addEventListener('click',()=>setTimeout(syncMode,0));
+ document.getElementById('hbLutBtn').onclick=()=>document.getElementById('bLook').click();
+ document.getElementById('hbShutterBtn').onclick=()=>document.getElementById('shut').click();
+ document.getElementById('hbRecord').onclick=()=>document.getElementById('shut').click();
+ document.querySelectorAll('[data-hblens]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-hblens]').forEach(x=>x.classList.toggle('on',x===b));const v=+b.dataset.hblens;const opts=[...document.querySelectorAll('#lensOpts button')];const target=opts.find(x=>Math.abs(parseFloat(x.textContent)-v)<.08);if(target)target.click();else if(v===1)document.getElementById('lensMain').click();});
+ const look=document.getElementById('lookName'),lut=document.getElementById('hbLutName');if(look&&lut){new MutationObserver(()=>lut.textContent=look.textContent.trim().toUpperCase()).observe(look,{childList:true,subtree:true,characterData:true});lut.textContent=look.textContent.trim().toUpperCase();}
+ const pairs=[['pvISO','hbISO'],['pvWB','hbWB'],['pvEV','hbEV'],['pvShutter','hbShutter']];const sync=()=>{pairs.forEach(([a,b])=>{const x=document.getElementById(a),y=document.getElementById(b);if(x&&y)y.textContent=x.textContent.trim()});const x=document.getElementById('hbISO');document.getElementById('hbISOBottom').textContent='ISO '+x.textContent;};sync();const mo=new MutationObserver(sync);pairs.forEach(([a])=>{const x=document.getElementById(a);if(x)mo.observe(x,{childList:true,characterData:true,subtree:true})});
+})();
+</script>
 <script>
 /* Sync Hasselblad-style readouts with the existing Pro controls. */
 (() => {
