@@ -15,6 +15,25 @@
  <div class="sug" id="sug" style="display:none"></div><div class="sugbtn" id="sugBtn" style="display:none"></div>
  <div class="scene" id="scene"><span id="sceneTxt">Đang nhận diện cảnh…</span><button id="sceneGo" style="display:none"></button><button id="sceneAsk" title="Nhận diện chi tiết bằng Gemini (gửi 1 khung hình)">Hỏi AI</button><button id="sceneNo" style="display:none">✕</button></div>
  <div class="lens" id="lens"><div class="lens-opts" id="lensOpts"></div><button class="lens-main" id="lensMain" aria-label="Zoom">1×</button></div>
+  <!-- Hasselblad-style Pro viewfinder overlay -->
+  <div class="hb-camera-ui" aria-hidden="true">
+    <div class="hb-brand">HASSELBLAD</div>
+    <div class="hb-grid"><i></i><i></i><i></i><i></i></div>
+    <div class="hb-readouts">
+      <span class="hb-af">AF</span>
+      <span>ISO <b id="hbISO">100</b></span>
+      <span>WB <b id="hbWB">5500K</b></span>
+      <span>EV <b id="hbEV">±0.0</b></span>
+    </div>
+    <div class="hb-center-focus"><i></i><b>+</b></div>
+    <div class="hb-bottom-meta">
+      <span class="hb-m">M</span>
+      <span id="hbShutter">AUTO</span>
+      <span>F —</span>
+      <span id="hbISOBottom">ISO 100</span>
+      <span class="hb-raw">JPEG</span>
+    </div>
+  </div>
 </div>
 <div class="pro" id="pro">
  <div class="pro-head"><span>ĐIỀU KHIỂN THỦ CÔNG</span><span id="proSupport" class="note">Thông số thiết bị</span></div>
@@ -149,5 +168,31 @@
 <!-- Thứ tự quan trọng: ai-engine.js (khai báo) trước, app.js (khởi động) sau -->
 <script src="ai-engine.js"></script>
 <script src="app.js"></script>
+<script>
+/* Sync Hasselblad-style readouts with the existing Pro controls. */
+(() => {
+  const pairs = [
+    ["pvISO", "hbISO"], ["pvWB", "hbWB"],
+    ["pvEV", "hbEV"], ["pvShutter", "hbShutter"]
+  ];
+  const sync = () => {
+    pairs.forEach(([source, target]) => {
+      const from = document.getElementById(source);
+      const to = document.getElementById(target);
+      if (from && to) to.textContent = from.textContent.trim();
+    });
+    const iso = document.getElementById("hbISO");
+    const bottom = document.getElementById("hbISOBottom");
+    if (iso && bottom) bottom.textContent = "ISO " + iso.textContent;
+  };
+  sync();
+  const observer = new MutationObserver(sync);
+  pairs.forEach(([source]) => {
+    const el = document.getElementById(source);
+    if (el) observer.observe(el, { childList:true, characterData:true, subtree:true });
+  });
+  document.querySelectorAll("#pEV,#pISO,#pWB").forEach(el => el.addEventListener("input", sync));
+})();
+</script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onAiTurnstileLoad" async defer></script>
 </body></html>
